@@ -1,0 +1,9 @@
+{
+  "projectId": "73696960",
+  "functions": {
+    "payments": {
+      "hasChanged": false,
+      "hash": "4138170d7fd6fae1bf556eff81c4b360a6273515c07369fd29947f84280a666d"
+    }
+  }
+}

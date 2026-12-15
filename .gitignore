@@ -1,35 +1,4 @@
-# Dependencies
-node_modules/
-pnpm-lock.yaml
-package-lock.json
-yarn.lock
-
-# Environment variables
-.env
-.env.local
-.env.*.local
-.env.production.local
-
-# Build outputs
-dist/
-build/
-out/
-*.tsbuildinfo
-client/dist/
-server/dist/
-
-# IDE and Editor files
-.vscode/
-.idea/
-*.swp
-*.swo
-*.swn
-*~
-.DS_Store
-Thumbs.db
-
-# Logs
-logs/
+logs
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -37,32 +6,18 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Cache
-.eslintcache
-.turbo/
-.cache/
-dist-ssr/
-*.egg-info/
+node_modules
+dist
+dist-ssr
+*.local
 
-# OS specific
+.vscode/*
+!.vscode/extensions.json
+.idea
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-
-# Testing
-coverage/
-.nyc_output/
-
-# IDE
-.vscode/extensions.json
-.vscode/settings.json
-.vscode/launch.json
-
-# Misc
-.turbo
-*.pem
-.vercel
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.env
