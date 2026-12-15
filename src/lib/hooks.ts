@@ -1,12 +1,30 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase';
 import type { Article, Faq, Service, Testimonial, Video } from './types';
+import { DEFAULT_ARTICLES, DEFAULT_FAQS, DEFAULT_SERVICES, DEFAULT_TESTIMONIALS, DEFAULT_VIDEO } from './store';
+const isSupabaseConfigured = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY);
+
+export function useSupabaseConfigured() {
+  const [configured, setConfigured] = useState(isSupabaseConfigured);
+  useEffect(() => {
+    setConfigured(isSupabaseConfigured);
+  }, []);
+  return configured;
+}
+
+const skipSupabase = Boolean(import.meta.env.VITE_SKIP_SUPABASE === 'true');
 
 export function useServices() {
   const [services, setServices] = useState<Service[]>([]);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     let active = true;
+    if (skipSupabase) {
+      console.error('Supabase client is not initialized.');
+      setServices(DEFAULT_SERVICES); // Set to default services if supabase is not initialized
+      setLoading(false);
+      return;
+    }
     supabase
       .from('services')
       .select('*')
@@ -28,6 +46,13 @@ export function useArticles() {
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     let active = true;
+    if (skipSupabase) {
+      console.error('Supabase client is not initialized.');
+      setArticles(DEFAULT_ARTICLES); // Set to default articles if supabase is not initialized
+      setLoading(false);
+      return;
+    }
+
     supabase
       .from('articles')
       .select('*')
@@ -49,6 +74,14 @@ export function useVideos() {
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     let active = true;
+    
+    if (skipSupabase) {
+      console.error('Supabase client is not initialized.');
+      setVideos(DEFAULT_VIDEO); // Set to default videos if supabase is not initialized
+      setLoading(false);
+      return;
+    }
+
     supabase
       .from('videos')
       .select('*')
@@ -70,6 +103,13 @@ export function useFaqs() {
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     let active = true;
+    if (skipSupabase) {
+      console.error('Supabase client is not initialized.');
+      setFaqs(DEFAULT_FAQS); // Set to default FAQs if supabase is not initialized
+      setLoading(false);
+      return;
+    }
+
     supabase
       .from('faqs')
       .select('*')
@@ -91,6 +131,12 @@ export function useTestimonials() {
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     let active = true;
+    if (skipSupabase) {
+      console.error('Supabase client is not initialized.');
+      setTestimonials(DEFAULT_TESTIMONIALS); // Set to default testimonials if supabase is not initialized
+      setLoading(false);
+      return;
+    }
     supabase
       .from('testimonials')
       .select('*')

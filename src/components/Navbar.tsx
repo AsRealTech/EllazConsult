@@ -84,10 +84,10 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <Link to="/login" className="btn-ghost !py-2">
+              <Link to="/login" className="hidden btn-ghost !py-2">
                 Sign In
               </Link>
-              <Link to="/apply" className="btn-primary !py-2">
+              <Link to={`https://wa.me/2349065480499`} target="_blank" rel="noopener noreferrer" className="btn-primary !py-2">
                 Get Started
               </Link>
             </>
@@ -142,10 +142,10 @@ export default function Navbar() {
               </>
             ) : (
               <>
-                <Link to="/login" onClick={() => setOpen(false)} className="btn-outline w-full">
+                <Link to="/login" onClick={() => setOpen(false)} className="hidden btn-outline w-full">
                   Sign In
                 </Link>
-                <Link to="/apply" onClick={() => setOpen(false)} className="btn-primary w-full">
+                <Link to={`https://wa.me/2349065480499`} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="btn-primary w-full">
                   Get Started
                 </Link>
               </>

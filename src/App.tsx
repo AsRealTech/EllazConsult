@@ -22,6 +22,7 @@ import { EmptyState } from '@/components/ui';
 import { Link } from 'react-router-dom';
 
 function ConfigNotice() {
+  if (import.meta.env.VITE_SKIP_SUPABASE === "true") return null;
   if (isSupabaseConfigured) return null;
   return (
     <div className="bg-gold-100 px-4 py-2.5 text-center text-xs font-semibold text-gold-900">
