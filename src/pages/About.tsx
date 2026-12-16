@@ -50,7 +50,7 @@ export default function About() {
             </div>
           </div>
           <img
-            src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1000"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScJXMw1isfO10z8_ImkNMG0diJFzjWRJTBgkEvoGxwEkaTUiWBqPvXjzZy&s=10?auto=compress&cs=tinysrgb&w=1000"
             alt="Team collaborating on business registration"
             className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lift"
             loading="lazy"

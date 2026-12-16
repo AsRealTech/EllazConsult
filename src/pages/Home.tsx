@@ -54,7 +54,7 @@ function Hero() {
         <div className="relative animate-fade-up lg:justify-self-end">
           <div className="relative overflow-hidden rounded-3xl shadow-lift">
             <img
-              src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              src="https://mydocument.ng/wp-content/uploads/2026/09/ChatGPT-Image-Sep-11-2026-06_32_14-PM-1.png?auto=compress&cs=tinysrgb&w=1200"
               alt="Nigerian business professionals reviewing registration documents"
               className="aspect-[4/3] w-full object-cover"
               loading="eager"
