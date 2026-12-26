@@ -5,6 +5,7 @@ import { SectionHeading, Spinner, EmptyState } from '@/components/ui';
 import ServiceIcon from '@/components/ServiceIcon';
 import { useServices } from '@/lib/hooks';
 import { usePageSeo } from '@/lib/seo';
+import { WhatsAppGetstarted } from '@/components/WhatsAppGetstarted';
 
 const INCLUDED = [
   'Complete preparation and submission of your application',
@@ -85,7 +86,7 @@ export function ServiceDetail() {
               <p className="mt-2 text-sm text-ink-600">
                 Start your {svc.name.toLowerCase()} application now. It takes about 5 minutes.
               </p>
-              <Link to={`/apply?service=${svc.slug}`} className="btn-primary mt-5 w-full py-3.5">
+              <Link to={`${WhatsAppGetstarted} and ${svc.slug}`} className="btn-primary mt-5 w-full py-3.5">
                 Apply Now <ArrowRight className="h-4 w-4" />
               </Link>
               <Link to="/contact" className="btn-outline mt-3 w-full py-3.5">Ask a Question First</Link>
@@ -164,7 +165,7 @@ export default function ServiceList() {
                     <p className="mt-4 font-display text-base font-bold text-brand-700">{svc.price_display}</p>
                     <div className="mt-5 flex gap-2">
                       <Link to={`/services/${svc.slug}`} className="btn-outline flex-1 !py-2.5 text-xs">Learn More</Link>
-                      <Link to={`/apply?service=${svc.slug}`} className="btn-primary flex-1 !py-2.5 text-xs">Apply Now</Link>
+                      <Link to={`${WhatsAppGetstarted} and ${svc.slug}`} className="btn-primary flex-1 !py-2.5 text-xs">Apply Now</Link>
                     </div>
                   </div>
                 ))}

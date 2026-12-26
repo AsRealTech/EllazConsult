@@ -3,6 +3,7 @@ import { Target, Eye, HandHeart, ShieldCheck, GraduationCap, ArrowRight } from '
 import { PageShell, PageHeader } from '@/components/PageShell';
 import { SectionHeading } from '@/components/ui';
 import { usePageSeo } from '@/lib/seo';
+import { WhatsAppGetstarted } from '@/components/WhatsAppGetstarted';
 
 const VALUES = [
   { Icon: ShieldCheck, title: 'Integrity First', text: 'We tell you the truth about timelines, costs, and what CAC requires — even when it is not what you hoped to hear.' },
@@ -103,7 +104,7 @@ export default function About() {
           <p className="mx-auto mt-2 max-w-lg text-sm text-brand-100">
             Join hundreds of Nigerian entrepreneurs who registered with confidence.
           </p>
-          <Link to="/apply" className="btn-gold mt-6 px-7 py-3.5">
+          <Link to={WhatsAppGetstarted} className="btn-gold mt-6 px-7 py-3.5">
             Start Your Application <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

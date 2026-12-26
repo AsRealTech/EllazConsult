@@ -8,6 +8,7 @@ function VideoCard({ video, active }: { video: Video; active: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
   const [playing, setPlaying] = useState(true);
+  const [videoError, setVideoError] = useState(false);
   const [liked, setLiked] = useState(false);
   const [likes, setLikes] = useState(video.like_count);
   const [views, setViews] = useState(video.view_count);
@@ -17,6 +18,7 @@ function VideoCard({ video, active }: { video: Video; active: boolean }) {
     const el = videoRef.current;
     if (!el) return;
     if (active) {
+      setVideoError(false);
       el.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
       if (!viewCounted.current) {
         viewCounted.current = true;
@@ -29,6 +31,39 @@ function VideoCard({ video, active }: { video: Video; active: boolean }) {
       setPlaying(true);
     }
   }, [active, video.id]);
+
+  const getYouTubeEmbedUrl = (url: string) => {
+    if (!url) return '';
+    if (url.includes('/embed/')) {
+      return url.startsWith('http') ? url : `https://www.youtube.com${url}`;
+    }
+
+    let videoId = '';
+    try {
+      const parsed = new URL(url);
+      if (parsed.hostname === 'youtu.be') {
+        videoId = parsed.pathname.slice(1);
+      } else if (parsed.pathname.startsWith('/shorts/') || parsed.pathname.startsWith('/live/')) {
+        videoId = parsed.pathname.split('/')[2];
+      } else {
+        videoId = parsed.searchParams.get('v') ?? '';
+      }
+    } catch {
+      return url;
+    }
+
+    return videoId
+      ? `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1`
+      : url;
+  };
+
+  const getTikTokEmbedUrl = (url: string) => {
+    if (!url) return '';
+    if (url.includes('/embed/v2/') || url.includes('/embed/')) return url;
+
+    const videoMatch = url.match(/(?:video|photo)\/(\d+)/);
+    return videoMatch ? `https://www.tiktok.com/embed/v2/${videoMatch[1]}` : url;
+  };
 
   const togglePlay = () => {
     const el = videoRef.current;
@@ -77,7 +112,7 @@ function VideoCard({ video, active }: { video: Video; active: boolean }) {
   const embed =
     video.embed_type === 'tiktok' && video.embed_url ? (
       <iframe
-        src={video.embed_url}
+        src={getTikTokEmbedUrl(video.embed_url)}
         title={video.title}
         className="absolute inset-0 h-full w-full"
         allow="encrypted-media;"
@@ -86,10 +121,10 @@ function VideoCard({ video, active }: { video: Video; active: boolean }) {
       />
     ) : video.embed_type === 'youtube' && video.embed_url ? (
       <iframe
-        src={video.embed_url}
+        src={getYouTubeEmbedUrl(video.embed_url)}
         title={video.title}
         className="absolute inset-0 h-full w-full"
-        allow="accelerometer; encrypted-media; picture-in-picture"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen
         loading="lazy"
       />
@@ -102,10 +137,18 @@ function VideoCard({ video, active }: { video: Video; active: boolean }) {
           loop
           muted={muted}
           playsInline
-          preload="none"
+          preload={active ? 'metadata' : 'none'}
+          onError={() => setVideoError(true)}
           className="absolute inset-0 h-full w-full object-cover"
         />
-        {!playing && (
+        {videoError && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-ink-950/75 p-6 text-center">
+            <p className="max-w-xs text-sm font-semibold text-white">
+              This video could not be loaded. The video source may be missing or unavailable.
+            </p>
+          </div>
+        )}
+        {!playing && !videoError && (
           <button
             onClick={togglePlay}
             aria-label="Play video"

@@ -72,6 +72,7 @@ export function useArticles() {
 export function useVideos() {
   const [videos, setVideos] = useState<Video[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     let active = true;
     
@@ -86,16 +87,22 @@ export function useVideos() {
       .from('videos')
       .select('*')
       .order('created_at', { ascending: false })
-      .then(({ data }) => {
+      .then(({ data, error: fetchError }) => {
         if (!active) return;
-        setVideos(data ?? []);
+        if (fetchError) {
+          setError(fetchError.message);
+          setVideos([]);
+        } else {
+          setError(null);
+          setVideos(data ?? []);
+        }
         setLoading(false);
       });
     return () => {
       active = false;
     };
   }, []);
-  return { videos, loading };
+  return { videos, loading, error };
 }
 
 export function useFaqs() {

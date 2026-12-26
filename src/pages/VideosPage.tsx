@@ -45,7 +45,7 @@ export default function VideosPage() {
     'CAC in 60 Seconds',
     'Short, engaging videos that explain CAC registration, compliance, and business tips in under a minute. Swipe through and learn fast.'
   );
-  const { videos, loading } = useVideos();
+  const { videos, loading, error } = useVideos();
   const [params, setParams] = useSearchParams();
   const [category, setCategory] = useState('All');
   const [feedOpen, setFeedOpen] = useState<{ video: Video } | null>(null);
@@ -116,6 +116,14 @@ export default function VideosPage() {
 
         {loading ? (
           <Spinner label="Loading videos…" />
+        ) : error ? (
+          <div className="mt-10">
+            <EmptyState
+              icon={<Play className="h-7 w-7" />}
+              title="Videos could not be loaded"
+              description={error}
+            />
+          </div>
         ) : filtered.length === 0 ? (
           <div className="mt-10">
             <EmptyState

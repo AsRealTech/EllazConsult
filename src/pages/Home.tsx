@@ -8,6 +8,8 @@ import { SectionHeading, Spinner, EmptyState } from '@/components/ui';
 import ServiceIcon from '@/components/ServiceIcon';
 import { useServices, useVideos, useTestimonials, useFaqs } from '@/lib/hooks';
 import { useSettings } from '@/lib/store';
+import { WhatsAppGetstarted } from '@/components/WhatsAppGetstarted';
+const officeImg = "/images/cac-severces.jpg"
 
 function Hero() {
   const s = useSettings();
@@ -28,7 +30,7 @@ function Hero() {
             {s.hero_subheadline}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/apply" className="btn-primary px-7 py-3.5 text-base">
+            <Link to={WhatsAppGetstarted} className="btn-primary px-7 py-3.5 text-base">
               Get Started <ArrowRight className="h-4 w-4" />
             </Link>
             <Link to="/services" className="btn-outline px-7 py-3.5 text-base">
@@ -54,7 +56,7 @@ function Hero() {
         <div className="relative animate-fade-up lg:justify-self-end">
           <div className="relative overflow-hidden rounded-3xl shadow-lift">
             <img
-              src="https://mydocument.ng/wp-content/uploads/2026/09/ChatGPT-Image-Sep-11-2026-06_32_14-PM-1.png?auto=compress&cs=tinysrgb&w=1200"
+              src={officeImg+'?auto=compress&cs=tinysrgb&w=1200'}
               alt="Nigerian business professionals reviewing registration documents"
               className="aspect-[4/3] w-full object-cover"
               loading="eager"
